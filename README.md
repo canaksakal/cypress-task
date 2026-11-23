@@ -1,7 +1,7 @@
 ## Run all tests
 
 ```bash
-npm test
+npx cypress run  
 ```
 
 ## Features to be tested
