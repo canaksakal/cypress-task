@@ -1,0 +1,19 @@
+{
+  "name": "cypress-task",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "test": "cypress run",
+    "test:checkout": "cypress run --spec cypress/e2e/practicesoftwaretesting/checkout.cy.js",
+    "test:language": "cypress run --spec cypress/e2e/practicesoftwaretesting/language.cy.js",
+    "test:search": "cypress run --spec cypress/e2e/practicesoftwaretesting/product-searching.cy.js",
+    "test:sorting": "cypress run --spec cypress/e2e/practicesoftwaretesting/product-sorting.cy.js",
+    "cy:open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "^16.3.0"
+  }
+}
