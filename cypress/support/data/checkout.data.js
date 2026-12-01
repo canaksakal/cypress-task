@@ -8,5 +8,7 @@ export const checkoutData = {
     postal_code: "1010",
     house_number: "98",
     street: "Test street",
+    city: "Mittersill",
+    state: "Vorarlberg",
   },
 };

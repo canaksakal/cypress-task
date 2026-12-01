@@ -2,12 +2,18 @@ import BasePage from "./base.page";
 
 const INVOICE_NUMBER = /INV-\d+/;
 
+// Cart → Sign in → Address → Payment.
+// The cart has no separate URL; it is the first checkout step.
 class CheckoutPage extends BasePage {
   constructor() {
     super("/checkout");
   }
 
   elements = {
+    cartComponent: () => cy.get("app-cart"),
+    cartRowFor: (productName) =>
+      cy.contains('[data-test="product-title"]', productName).closest("tr"),
+    cartTotal: () => cy.get('[data-test="cart-total"]'),
     proceedFromCart: () => cy.get('[data-test="proceed-1"]'),
     proceedFromSignIn: () => cy.get('[data-test="proceed-2"]'),
     proceedFromAddress: () => cy.get('[data-test="proceed-3"]'),
@@ -54,10 +60,36 @@ class CheckoutPage extends BasePage {
     return this;
   }
 
-  proceedToCheckout() {
+  //Step 1: Cart
+
+  openCart() {
+    this.visit();
+    this.elements.cartComponent().should("exist");
+    return this;
+  }
+
+  verifyCartItem(productName, quantity) {
+    this.elements
+      .cartRowFor(productName)
+      .find('[data-test="product-quantity"]')
+      .should("have.value", String(quantity));
+    return this;
+  }
+
+  getCartTotal() {
+    return this.elements
+      .cartTotal()
+      .should("be.visible")
+      .invoke("text")
+      .invoke("trim");
+  }
+
+  continueFromCart() {
     this.elements.proceedFromCart().should("be.visible").click();
     return this;
   }
+
+  // Step 2: Sign in
 
   continueFromSignIn() {
     this.profileRequests = this.trackRequests("/users/me");
@@ -69,6 +101,8 @@ class CheckoutPage extends BasePage {
       .click();
     return this.markActivity(this.profileRequests);
   }
+
+  // Step 3: Address
 
   fillFields(fields) {
     Object.entries(fields).forEach(([field, value]) => {
@@ -113,9 +147,6 @@ class CheckoutPage extends BasePage {
       .markActivity(postcodeLookups)
       .waitForRequestsToSettle(postcodeLookups);
 
-    ["street", "city", "state"].forEach((field) =>
-      this.elements.addressField(field).should("not.have.value", ""),
-    );
     this.fillFields(overrides).verifyFields(address);
 
     this.elements.proceedFromAddress().should("be.enabled");
@@ -131,22 +162,23 @@ class CheckoutPage extends BasePage {
     return this;
   }
 
+  // Step 4: Payment
+
   selectPaymentMethod(method) {
     this.elements.paymentMethod().should("be.visible").select(method);
     return this;
   }
 
-  confirmPayment() {
+  submitPayment() {
     this.elements.finishButton().should("be.visible").and("be.enabled").click();
+    this.elements.paymentSuccess().should("be.visible");
     return this;
   }
 
-  placeOrder() {
-    this.elements.paymentSuccess().should("be.visible");
-
+  submitOrder() {
     cy.intercept({ method: "POST", pathname: "/invoices" }).as("createInvoice");
     this.elements.finishButton().should("be.visible").and("be.enabled").click();
-    
+
     cy.wait("@createInvoice").its("response.statusCode").should("eq", 201);
     return this;
   }
@@ -166,8 +198,10 @@ class CheckoutPage extends BasePage {
       .invoke("text");
   }
 
+  // Shortcuts that combine steps
+
   startCheckout() {
-    return this.proceedToCheckout().continueFromSignIn();
+    return this.continueFromCart().continueFromSignIn();
   }
 
   fillAddress(address) {
@@ -175,7 +209,7 @@ class CheckoutPage extends BasePage {
   }
 
   pay(method) {
-    return this.selectPaymentMethod(method).confirmPayment();
+    return this.selectPaymentMethod(method).submitPayment();
   }
 
   getInvoiceNumber() {

@@ -1,5 +1,5 @@
 import LanguagePage from "../page_object/language.page";
-import { translations } from "../../fixtures/data/language.data";
+import { translations } from "../data/language.data";
 
 export const ensureLanguage = (code) =>
   LanguagePage.header.getCurrentLanguageCode().then((currentCode) => {

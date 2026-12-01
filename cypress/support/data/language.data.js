@@ -7,7 +7,14 @@ export const translations = {
       contact: "Contact",
       signIn: "Sign in",
     },
-    filters: ["Sort", "Price Range", "Search", "Filters", "By category:", "By brand:"],
+    filters: [
+      "Sort",
+      "Price Range",
+      "Search",
+      "Filters",
+      "By category:",
+      "By brand:",
+    ],
   },
 
   Turkish: {
@@ -18,7 +25,14 @@ export const translations = {
       contact: "İletişim",
       signIn: "Giriş Yap",
     },
-    filters: ["Sırala", "Fiyat Aralığı", "Ara", "Filtreler", "Kategoriye göre:", "Markaya göre:"],
+    filters: [
+      "Sırala",
+      "Fiyat Aralığı",
+      "Ara",
+      "Filtreler",
+      "Kategoriye göre:",
+      "Markaya göre:",
+    ],
   },
 
   German: {
@@ -29,7 +43,14 @@ export const translations = {
       contact: "Kontakt",
       signIn: "Einloggen",
     },
-    filters: ["Sortieren", "Preisspanne", "Suche", "Filter", "Nach Kategorie:", "Nach Marken:"],
+    filters: [
+      "Sortieren",
+      "Preisspanne",
+      "Suche",
+      "Filter",
+      "Nach Kategorie:",
+      "Nach Marken:",
+    ],
   },
 };
 

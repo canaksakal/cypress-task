@@ -1,6 +1,6 @@
 import LanguagePage from "../../support/page_object/language.page";
 import { ensureLanguage, expectNavMenuIn, expectFiltersIn } from "../../support/helpers/language.helper";
-import { translations, languageExamples } from "../../fixtures/data/language.data";
+import { translations, languageExamples } from "../../support/data/language.data";
 
 describe("Feature: Language", () => {
   beforeEach(() => {

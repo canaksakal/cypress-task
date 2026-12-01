@@ -1,5 +1,5 @@
 import ProductSortingPage from "../../support/page_object/product-sorting.page";
-import { sortingTypes, sortingExamples } from "../../fixtures/data/sorting.data";
+import { sortingTypes, sortingExamples } from "../../support/data/sorting.data";
 
 describe("Feature: Product sorting", () => {
   beforeEach(() => {

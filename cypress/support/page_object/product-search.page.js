@@ -10,6 +10,7 @@ class ProductSearchPage extends BasePage {
     searchSubmit: () => cy.get('[data-test="search-submit"]'),
     searchCaption: () => cy.get('[data-test="search-caption"]'),
     productNames: () => cy.get('[data-test="product-name"]'),
+    noResults: () => cy.get('[data-test="no-results"]'),
   };
 
   open() {
@@ -18,8 +19,13 @@ class ProductSearchPage extends BasePage {
     return this;
   }
 
-  searchFor(product) {
+  interceptSearch() {
     cy.intercept({ pathname: "/products/search" }).as("searchProducts");
+    return this;
+  }
+
+  searchFor(product) {
+    this.interceptSearch();
     this.elements.searchInput().should("be.visible").clear().type(product);
     this.elements.searchSubmit().click();
     return this;
@@ -28,14 +34,7 @@ class ProductSearchPage extends BasePage {
   waitForSearchResults(product) {
     cy.wait("@searchProducts").its("response.statusCode").should("eq", 200);
     this.elements.searchCaption().should("be.visible").and("contain", product);
-    this.elements.productNames().should("have.length.greaterThan", 0);
     return this;
-  }
-
-  getProductNames() {
-    return this.elements
-      .productNames()
-      .then(($names) => Cypress._.map($names, (name) => name.textContent.trim()));
   }
 
   getSearchCaption() {
