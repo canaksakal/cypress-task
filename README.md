@@ -5,8 +5,8 @@ npx cypress run
 ```
 
 ## Features to be tested
-        
-- Checkout              
-- Product searching     
+
+- Checkout
+- Product searching
 - Language
 - Product sorting
